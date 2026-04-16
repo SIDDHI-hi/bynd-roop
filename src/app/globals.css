@@ -1,26 +1,501 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────
+   BYND ROOP v2 — DESIGN SYSTEM TOKENS
+   Playful / Clinical / Vector-Tactile
+───────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --saffron: #E8560A;
+  --saffron-dark: #C14808;
+  --cream: #FDF6EC;
+  --off-white: #FAFAF8;
+  --white: #FFFFFF;
+  --forest: #1A6B45;
+  --charcoal: #1E1E1E;
+  --charcoal-80: rgba(30, 30, 30, 0.80);
+  --charcoal-60: rgba(30, 30, 30, 0.60);
+  --charcoal-40: rgba(30, 30, 30, 0.40);
+  --charcoal-20: rgba(30, 30, 30, 0.20);
+  --charcoal-08: rgba(30, 30, 30, 0.08);
+
+  --font-display: var(--font-poppins);
+  --font-body: var(--font-poppins);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Hard shadow offset system for tactile UI */
+  --shadow-hard: 6px 6px 0px #1E1E1E;
+  --shadow-hard-sm: 3px 3px 0px #1E1E1E;
+  --shadow-hard-saffron: 6px 6px 0px var(--saffron-dark);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─────────────────────────────────────────
+   RESETS & BASE
+───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-weight: 400;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────
+   TYPOGRAPHY SYSTEM — POPPINS UPDATE
+───────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* Hero headline — geometric dominance */
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(64px, 8vw, 110px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+}
+
+/* Stat numbers — clinical precision */
+.stat-number {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(72px, 9vw, 120px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-shadow: 2px 2px 0px rgba(30, 30, 30, 0.08);
+}
+
+/* Clinical tag — sharp edge, monospace */
+.tag {
+  border: 1.5px solid var(--charcoal);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-block;
+}
+
+.tag-saffron {
+  border-color: var(--saffron);
+  color: var(--saffron);
+}
+
+.tag-forest {
+  border-color: var(--forest);
+  color: var(--forest);
+}
+
+/* ─────────────────────────────────────────
+   DUOLINGO BUTTONS — Tactile Physics
+───────────────────────────────────────── */
+.btn-primary {
+  background: var(--saffron);
+  box-shadow: 0 6px 0 var(--saffron-dark);
+  border: none;
+  border-radius: 10px;
+  /* Slightly rounder to match Poppins */
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--saffron-dark);
+}
+
+.btn-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--saffron-dark);
+}
+
+.btn-secondary {
+  background: transparent;
+  box-shadow: var(--shadow-hard-sm);
+  border: 2px solid var(--charcoal);
+  border-radius: 10px;
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--charcoal);
+}
+
+.btn-secondary:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* ─────────────────────────────────────────
+   MASCOT & 3D ELEMENTS
+───────────────────────────────────────── */
+/* Use this class for your transparent 3D asset so shadows hug the shape */
+.mascot-transparent {
+  filter: drop-shadow(10px 20px 25px rgba(30, 30, 30, 0.15));
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ─────────────────────────────────────────
+   CARDS & CONTAINERS
+───────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.card-cream {
+  background: var(--cream);
+  border: 2px solid var(--charcoal);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.manifesto-card {
+  flex-shrink: 0;
+  width: 78vw;
+  max-width: 820px;
+  height: calc(100vh - 200px);
+  max-height: 600px;
+  background: var(--off-white);
+  border: 2px solid var(--charcoal);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard);
+  padding: 56px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.stat-divider {
+  width: 48px;
+  height: 4px;
+  background: var(--saffron);
+  border: none;
+  margin: 24px 0;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────
+   TERMINAL & HUD
+───────────────────────────────────────── */
+.terminal {
+  background: #0D0D0D;
+  color: #A8FF78;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border: 2px solid #333;
+  border-top: 4px solid var(--saffron);
+  border-radius: 8px;
+  padding: 16px 20px;
+  line-height: 1.7;
+}
+
+.terminal-cursor::after {
+  content: '▋';
+  color: var(--saffron);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hud-annotation {
+  background: rgba(13, 13, 13, 0.92);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────
+   BENTO GRID & OPTIONS
+───────────────────────────────────────── */
+.bento-cell {
+  border: 2px solid var(--charcoal);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hard-sm);
+  background: var(--cream);
+  padding: 40px;
+}
+
+.option-card {
+  background: var(--white);
+  border: 2px solid var(--charcoal);
+  border-radius: 10px;
+  box-shadow: var(--shadow-hard-sm);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-align: left;
+}
+
+.option-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--charcoal);
+}
+
+.option-card.selected {
+  border-color: var(--saffron);
+  box-shadow: 4px 4px 0 var(--saffron-dark);
+  background: rgba(232, 86, 10, 0.04);
+}
+
+.trait-card {
+  border: 2px solid var(--charcoal);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: var(--shadow-hard-sm);
+  padding: 20px 24px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.trait-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--charcoal);
+}
+
+/* ─────────────────────────────────────────
+   PROGRESS & PIPELINE
+───────────────────────────────────────── */
+.pipeline-node-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+.progress-bar {
+  height: 12px;
+  background: var(--charcoal-08);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid var(--charcoal-20);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--saffron);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.dot-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot-progress-item {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--charcoal-20);
+  border: 2px solid var(--charcoal-40);
+  transition: all 0.3s ease;
+}
+
+.dot-progress-item.active {
+  background: var(--saffron);
+  border-color: var(--saffron);
+}
+
+.dot-progress-line {
+  height: 2px;
+  width: 32px;
+  background: var(--charcoal-20);
+}
+
+/* ─────────────────────────────────────────
+   NAVIGATION & CHAT
+───────────────────────────────────────── */
+.nav-link {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.nav-link:hover {
+  color: var(--saffron);
+}
+
+.chat-bubble {
+  background: var(--charcoal);
+  color: var(--white);
+  border-radius: 0 12px 12px 12px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 380px;
+  box-shadow: var(--shadow-hard-sm);
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS & OVERLAYS
+───────────────────────────────────────── */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dashoffset: 1000;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.app-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--cream);
+  overflow-y: auto;
+}
+
+.roop-floating-avatar {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 80;
+}
+
+/* ─────────────────────────────────────────
+   SYSTEM
+───────────────────────────────────────── */
+::selection {
+  background: var(--saffron);
+  color: var(--white);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--saffron);
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .manifesto-card {
+    padding: 32px 24px;
+    width: 88vw;
+  }
+
+  .hero-headline {
+    font-size: clamp(48px, 11vw, 72px);
+  }
+
+  .bento-cell {
+    padding: 24px;
+  }
 }

@@ -1,0 +1,26 @@
+{
+  "name": "BYND ROOP",
+  "short_name": "ROOP",
+  "description": "AI skincare engine built for Fitzpatrick IV–VI skin. 94.2% PIH detection accuracy. Privacy-first.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDF6EC",
+  "theme_color": "#E8560A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/images/roop-full.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/roop-full.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "beauty"],
+  "lang": "en-IN"
+}
